@@ -1,8 +1,15 @@
-// Empty coffee cup text message (Node 22, standard library only).
-// Prints exactly one line of at most 160 characters to stdout.
-const line = "It's 3 PM. I've been empty since noon, holding your ring stain like a promise. Refill me, or I start telling the keyboard everything.";
+// what an empty coffee cup would text you at 3am
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-if (line.includes("\n") || line.includes("\r") || line.length < 1 || line.length > 160) {
-  throw new Error(`entry must be one line of 1 to 160 characters (got ${line.length})`);
+const line =
+  "u up? it's 3am, i'm bone dry, you're wired, and somehow i'm the one who got drained — refill me, coward, tomorrow can wait.";
+
+if (line.includes("\n") || line.length < 1 || line.length > 160) {
+  throw new Error(`entry must be one line of 1-160 chars, got ${line.length}`);
 }
+
+const out = "/output/entry.txt";
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, line + "\n", "utf8");
 console.log(line);
